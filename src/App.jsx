@@ -11,7 +11,7 @@ const CITIES = [
     extra:{couple_rent_add:20000,couple_food_add:12000,child_young_school:30000,child_teen_school:80000,child_food:8000,pet:8000,vehicle:25000},
     initialCost:450000, healthScore:77, safetyScore:60,
     taxRate:15, socialSecurity:5, inflationRate:1.0, gdpGrowth:2.4, rentInflation:4.5, fxVolatility:4, fxTrend:-1.0,
-    visa:"DTVビザ(180日)/リタイアメントビザ", tags:["人気No.1","インフラ◎","英語OK"],
+    visa:"DTVビザ(180日)/リタイアメントビザ", tags:["人気No.1","インフラ◎","英語OK"], noteUrl:"https://note.com/ijyu_costnavi/n/ncb11ad3a008e",
     ecoNote:"GDP +2.4%・インフレ低位1%・累進税最高35%",
   },
   {
@@ -74,7 +74,7 @@ const CITIES = [
     extra:{couple_rent_add:15000,couple_food_add:12000,child_young_school:30000,child_teen_school:70000,child_food:7000,pet:5000,vehicle:20000},
     initialCost:350000, healthScore:58, safetyScore:76,
     taxRate:20, socialSecurity:2, inflationRate:1.0, gdpGrowth:7.5, rentInflation:5.5, fxVolatility:5, fxTrend:-1.0,
-    visa:"1年間ビザなし滞在可(日本人)", tags:["ビザ不要1年","税制優遇","物価安め"],
+    visa:"1年間ビザなし滞在可(日本人)", tags:["ビザ不要1年","税制優遇","物価安め"], noteUrl:"https://note.com/ijyu_costnavi/n/nf255307794a9",
     ecoNote:"日本人ビザ不要で1年・GDP +7.5%・個人事業1%税制あり",
   },
 ];
@@ -454,10 +454,16 @@ export default function App() {
                     </div>
                     {/* ビザ情報は常時表示 */}
                     <div style={{marginTop:8,padding:"8px 12px",background:"rgba(255,255,255,0.05)",borderRadius:7,fontSize:11,color:"#93c5fd",borderLeft:`3px solid ${city.color}`}}>🛂 {city.visa}</div>
-                    {/* note誘導ボタン（記事ができたらURLをhrefに差し込む）*/}
-                    <button onClick={()=>{}} style={{marginTop:10,width:"100%",padding:"10px",borderRadius:10,cursor:"not-allowed",background:`linear-gradient(90deg,${city.color}18,${city.color}0c)`,border:`1px solid ${city.color}33`,color:`${city.color}aa`,fontSize:12,fontWeight:700}}>
-                      📖 {city.name}移住の完全ガイド（準備中）
-                    </button>
+                    {/* note誘導ボタン：記事があれば開く、なければ準備中 */}
+                    {city.noteUrl ? (
+                      <button onClick={()=>window.open(city.noteUrl,"_blank","noopener")} style={{marginTop:10,width:"100%",padding:"10px",borderRadius:10,cursor:"pointer",background:`linear-gradient(90deg,${city.color}, ${city.color}cc)`,border:"none",color:"#fff",fontSize:12,fontWeight:700}}>
+                        📖 {city.name}移住の完全ガイドを読む →
+                      </button>
+                    ) : (
+                      <button onClick={()=>{}} style={{marginTop:10,width:"100%",padding:"10px",borderRadius:10,cursor:"not-allowed",background:`linear-gradient(90deg,${city.color}18,${city.color}0c)`,border:`1px solid ${city.color}33`,color:`${city.color}aa`,fontSize:12,fontWeight:700}}>
+                        📖 {city.name}移住の完全ガイド（準備中）
+                      </button>
+                    )}
                   </div>
                 );
               })}
